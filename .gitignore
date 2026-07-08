@@ -1,0 +1,76 @@
+# ============================================================
+# CamShield — .gitignore  (rename to ".gitignore" at repo root)
+# ============================================================
+
+# ---- Python / Django ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+*.sqlite3
+db.sqlite3
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---- Secrets / environment ----
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# ---- Node / React / Vite (dashboard) ----
+node_modules/
+dist/
+build/
+.vite/
+*.local
+npm-debug.log*
+yarn-error.log*
+
+# ---- Flutter / Dart (mobile) ----
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/build/
+mobile/.gradle/
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/**/GeneratedPluginRegistrant.*
+mobile/**/Generated.xcconfig
+mobile/**/flutter_export_environment.sh
+**/.dart_tool/
+**/build/
+**/.gradle/
+
+# ---- Android / Gradle caches ----
+.gradle/
+*.iml
+local.properties
+captures/
+.cxx/
+
+# ---- Machine-learning artifacts ----
+# Large models exceed GitHub's 100 MB limit. Either use Git LFS (see setup
+# guide) or keep them out of the repo. Uncomment to EXCLUDE them entirely:
+# models/*.joblib
+# *.pt
+# *.h5
+data/raw/*.csv         # keep raw datasets out if large; comment if you want them in
+
+# ---- IDE / OS ----
+.vscode/
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# ---- Docker ----
+*.log

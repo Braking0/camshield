@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">🛡️</span>
+      <div>
+        <div class="title">CamShield</div>
+        <div class="subtitle">Protection anti-fraude</div>
+      </div>
+    </div>
+    <button id="gear" class="icon-btn" title="Paramètres">⚙️</button>
+  </header>
+
+  <!-- Verdict view -->
+  <main id="verdict-view" class="hidden">
+    <div id="ring" class="ring">
+      <div id="ring-pct" class="ring-pct">–</div>
+      <div class="ring-label">risque</div>
+    </div>
+    <div id="status" class="status">Analyse…</div>
+    <div id="url" class="url"></div>
+    <div id="explanation" class="explanation"></div>
+    <button id="report" class="btn btn-outline">🚩 Signaler ce site</button>
+    <div id="report-msg" class="report-msg hidden"></div>
+  </main>
+
+  <!-- Login view -->
+  <main id="login-view" class="hidden">
+    <p class="hint">Connectez-vous pour activer la protection.</p>
+    <input id="username" class="input" placeholder="Nom d'utilisateur" />
+    <input id="password" class="input" type="password" placeholder="Mot de passe" />
+    <input id="apibase" class="input" placeholder="http://localhost:8000/api" />
+    <button id="login" class="btn btn-primary">Se connecter</button>
+    <div id="login-error" class="error hidden"></div>
+  </main>
+
+  <!-- Settings view -->
+  <main id="settings-view" class="hidden">
+    <p class="hint">Adresse du serveur</p>
+    <input id="settings-api" class="input" />
+    <button id="save-settings" class="btn btn-primary">Enregistrer</button>
+    <button id="logout" class="btn btn-outline">Se déconnecter</button>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

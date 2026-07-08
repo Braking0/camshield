@@ -1,0 +1,25 @@
+#camshield-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 2147483647;
+  background: #DC2626;
+  color: #fff;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  animation: cs-slide 0.25s ease-out;
+}
+@keyframes cs-slide { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+#camshield-banner .cs-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+}
+#camshield-banner .cs-icon { font-size: 22px; }
+#camshield-banner .cs-text { display: flex; flex-direction: column; flex: 1; line-height: 1.35; }
+#camshield-banner .cs-text strong { font-size: 14px; }
+#camshield-banner .cs-text span { font-size: 13px; opacity: 0.95; }
+#camshield-banner .cs-close {
+  background: rgba(255,255,255,0.2); border: none; color: #fff;
+  width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 14px;
+}
+#camshield-banner .cs-close:hover { background: rgba(255,255,255,0.35); }

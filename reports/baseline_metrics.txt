@@ -1,0 +1,40 @@
+CamShield — SMS Baseline (TF-IDF + Logistic Regression)
+========================================================
+Accuracy : 0.9919
+Precision: 0.9918   (fraud class)
+Recall   : 0.9784   (fraud class)
+F1 score : 0.9851   (fraud class)   <-- baseline to beat
+ROC-AUC  : 0.9981
+
+Full classification report:
+              precision    recall  f1-score   support
+
+       legit       0.99      1.00      0.99       986
+       fraud       0.99      0.98      0.99       371
+
+    accuracy                           0.99      1357
+   macro avg       0.99      0.99      0.99      1357
+weighted avg       0.99      0.99      0.99      1357
+
+Confusion matrix:
+              pred_legit  pred_fraud
+true_legit            983           3
+true_fraud              8         363
+
+--- Fraud-class F1 by language ---
+  en               n=1115  F1=0.969  recall=0.955
+  fr               n=141   F1=1.000  recall=1.000
+  mixed            n=32    F1=1.000  recall=1.000
+  pidgin           n=69    F1=1.000  recall=1.000
+
+--- Fraud-class F1 by fraud_type ---
+  account_block    n=51    F1=1.000  recall=1.000
+  fake_agent       n=30    F1=1.000  recall=1.000
+  fake_otp         n=24    F1=1.000  recall=1.000
+  fake_promo       n=73    F1=1.000  recall=1.000
+  ham_notification n=47    (no fraud samples)
+  ham_otp          n=14    (no fraud samples)
+  ham_personal     n=21    (no fraud samples)
+  ham_uci          n=904   (no fraud samples)
+  transfer_error   n=75    F1=1.000  recall=1.000
+  uci_spam         n=118   F1=0.965  recall=0.932

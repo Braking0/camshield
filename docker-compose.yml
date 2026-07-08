@@ -1,0 +1,68 @@
+# CamShield — full stack: db + redis + ml service + django + celery worker
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: camshield
+      POSTGRES_USER: camshield
+      POSTGRES_PASSWORD: camshield_pass
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U camshield"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  ml_service:
+    build: ./ml_service
+    environment:
+      CAMSHIELD_MODELS_DIR: /models
+    volumes:
+      - ./models:/models:ro          # mount trained .joblib models read-only
+    ports:
+      - "8001:8001"
+
+  web:
+    build: ./backend
+    command: sh -c "python manage.py migrate && python -m gunicorn camshield_api.wsgi:application --bind 0.0.0.0:8000 --workers 3"
+    environment: &backend_env
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-insecure-change-me}
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: "*"
+      DATABASE_URL: postgres://camshield:camshield_pass@db:5432/camshield
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      CAMSHIELD_ML_URL: http://ml_service:8001
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ml_service:
+        condition: service_started
+    ports:
+      - "8000:8000"
+
+  worker:
+    build: ./backend
+    command: python -m celery -A camshield_api worker -l info
+    environment: *backend_env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ml_service:
+        condition: service_started
+
+volumes:
+  pgdata:

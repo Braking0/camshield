@@ -1,0 +1,36 @@
+CamShield — URL Phishing Detector (RF + XGBoost ensemble)
+==========================================================
+Accuracy : 0.9328
+Precision: 0.9158   (phishing class)
+Recall   : 0.9353   (phishing class)
+F1 score : 0.9255   (phishing class)
+ROC-AUC  : 0.9849   <-- target >= 0.97
+
+Full classification report:
+              precision    recall  f1-score   support
+
+       legit       0.95      0.93      0.94      5707
+    phishing       0.92      0.94      0.93      4593
+
+    accuracy                           0.93     10300
+   macro avg       0.93      0.93      0.93     10300
+weighted avg       0.93      0.93      0.93     10300
+
+Confusion matrix:
+              pred_legit  pred_phish
+true_legit           5312         395
+true_phish            297        4296
+
+Top 12 features (Random Forest importance):
+  has_https                    0.3225
+  num_suspicious_words         0.1118
+  num_hyphens                  0.0834
+  host_entropy                 0.0698
+  host_length                  0.0620
+  num_dots                     0.0507
+  num_digits                   0.0416
+  url_length                   0.0367
+  path_length                  0.0364
+  digit_ratio                  0.0360
+  registered_entropy           0.0345
+  num_subdomains               0.0308

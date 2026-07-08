@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+
+/* Class-based dark mode: .dark on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* CamShield palette — the product's risk triad is the visual system */
+  --color-brand: #059669;        /* shield emerald */
+  --color-brand-strong: #047857;
+  --color-brand-soft: #d1fae5;
+  --color-amber: #d97706;
+  --color-amber-soft: #fef3c7;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fee2e2;
+
+  --color-paper: #fafaf8;        /* light bg */
+  --color-ink: #0b1220;          /* dark bg  */
+  --color-ink-2: #111a2c;        /* dark surface */
+  --color-ink-3: #1a2740;        /* dark raised */
+
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html { font-family: var(--font-sans); }
+
+body {
+  @apply bg-paper text-slate-800 antialiased dark:bg-ink dark:text-slate-200;
+}
+
+/* Numbers align in tables and stat cards */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Page-load stagger for dashboard cards */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-1 { animation-delay: 0.03s; }
+.rise-2 { animation-delay: 0.09s; }
+.rise-3 { animation-delay: 0.15s; }
+.rise-4 { animation-delay: 0.21s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .rise-1, .rise-2, .rise-3, .rise-4 { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Focus visibility (WCAG) */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection { background: color-mix(in oklab, var(--color-brand) 25%, transparent); }
